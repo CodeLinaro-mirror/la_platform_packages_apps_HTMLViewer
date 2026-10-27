@@ -26,6 +26,7 @@ import android.provider.Browser;
 import android.util.Log;
 import android.view.MenuItem;
 import android.view.View;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -134,6 +135,13 @@ public class HTMLViewerActivity extends Activity {
         @Override
         public void onPageFinished(WebView view, String url) {
             mLoading.setVisibility(View.GONE);
+        }
+
+        @Override
+        public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+            Log.w(TAG, "WebView render process gone, didCrash=" + detail.didCrash());
+            finish();
+            return true;
         }
 
         @Override
